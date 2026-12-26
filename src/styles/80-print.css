@@ -1,0 +1,14 @@
+/* On paper: no buttons that need a screen, no dark shapes, dark text. */
+@media print {
+  .gate-ask, .activity, .term, .chips img, .tools img, .toc, .article-end, .foot, .orbit, .ring { display: none !important; }
+  .stamp, pre, .ship, .attacks, .tile, .play, .contact, .about, .skills, .looking, .article-head, .notfound-page main { background: none !important; }
+  .stamp, pre, code { color: var(--ink) !important; }
+  pre { white-space: pre-wrap; }
+  .btn { background: none !important; box-shadow: none !important; color: var(--ink) !important; }
+  .tiles, .tile { display: block; }
+  .tile + .tile { margin-top: 1rem; }
+  .tile-shot { display: none; }
+  .figure, .attack, .tile, .tools div, .path-list li, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+@page { margin: 14mm; }

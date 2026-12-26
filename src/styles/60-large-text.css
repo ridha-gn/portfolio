@@ -1,0 +1,7 @@
+/* Very large text on a small screen (a phone with the text size doubled): titles stay whole words. */
+@media (max-width: 15rem) {
+  .hello, :lang(fr) .hello, .notfound h1 { font-size: 1.9rem; }
+  .article-head h1 { font-size: 1.65rem; }
+  .hero { padding-top: 0; }
+  .orbit { display: none; }
+}

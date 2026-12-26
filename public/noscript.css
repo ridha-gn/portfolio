@@ -1,0 +1,2 @@
+/* Loaded only when JavaScript is off: hide what cannot work without it (the game and the run chooser). */
+.play, [data-play], .gate-ask, .gate-choices, a[data-nav="play"] { display: none; }
