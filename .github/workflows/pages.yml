@@ -1,0 +1,67 @@
+# Builds the site, checks it, and publishes it to GitHub Pages.
+# A pull request only builds and checks. Publishing happens from main, after the checks pass.
+# Once a day it runs by itself, so the GitHub calendar on the home page stays up to date.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Test the rules of the game
+        run: node --test tests/game-rules.test.mjs
+      # If GitHub does not answer, the site is built with the last saved numbers, and the page shows their date.
+      - name: Read my public GitHub activity
+        continue-on-error: true
+        run: node activity.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build
+        run: node build.mjs
+      - name: Check links, metadata and security rules
+        run: node check.mjs
+      - name: Keep the built site for the publish job
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

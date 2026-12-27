@@ -1,0 +1,7 @@
+/* The invitation to the game, right under the desk. */
+.play { position: relative; padding-block: clamp(3.5rem, 2.4rem + 4vw, 6rem); border-top: 1px solid var(--line); background: radial-gradient(44rem 30rem at 85% 50%, rgb(66 34 150 / 0.42), rgb(66 34 150 / 0) 72%), var(--veil); }
+.play-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.play-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.75rem; }
+.play-real { max-width: 30rem; margin-top: 1.4rem; color: var(--muted); font-size: 0.98rem; }
+.play-shot img { width: 100%; border: 1px solid var(--line-strong); border-radius: 1.1rem; background: var(--night); box-shadow: 0 2rem 4rem -1.6rem rgb(94 47 208 / 0.75); }
+@media (min-width: 60rem) { .play-in { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }

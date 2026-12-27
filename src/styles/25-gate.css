@@ -1,0 +1,78 @@
+/* The SecureShip pipeline: six checks, one gate, three jobs after it. Used in the SecureShip case study. */
+.gate, .figure-pipe { container: pipe / inline-size; }
+.gate-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice { min-height: 2.75rem; padding: 0.45rem 1.05rem; border: 1px solid var(--line-strong); border-radius: 0.75rem; background: var(--panel); color: var(--ink); font: 500 0.98rem/1.2 var(--sans); cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+.choice:hover { background: var(--raised); border-color: var(--violet); }
+.choice[aria-pressed="true"] { background: var(--violet-key); border-color: #c4b0ff; color: #fff; }
+
+.pipe { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: stretch; margin-top: 1rem; padding: clamp(1rem, 0.5rem + 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); }
+.pipe-checks, .pipe-after { display: grid; gap: 0.2rem; align-content: center; border: 2px solid var(--line); }
+.pipe-checks { padding: 0 0 0.6rem; border-top: 0; border-radius: 0 0 1.1rem 1.1rem; }
+.pipe-after { padding: 0.6rem 0 0; border-bottom: 0; border-radius: 1.1rem 1.1rem 0 0; }
+.job { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; column-gap: 0.75rem; margin-inline: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 0.6rem; transition: background-color 0.25s; }
+.job-mark { grid-row: 1 / span 2; width: 1.5rem; height: 1.5rem; border: 2px solid var(--idle); border-radius: 50%; background: center / 62% no-repeat; }
+.job-name { grid-column: 2; color: var(--ink); font-weight: 600; line-height: 1.25; }
+.job-tool { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 0.82rem; line-height: 1.3; }
+.job-status { grid-column: 3; grid-row: 1 / span 2; color: var(--muted); font-size: 0.82rem; font-weight: 700; text-align: right; }
+
+.job[data-status="pass"] .job-mark { border-color: var(--pass); background-color: var(--pass); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.4 8.6 3 3 6.2-7.2' fill='none' stroke='%230a0718' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.job[data-status="pass"] .job-status { color: var(--pass-text); }
+.job[data-status="fail"] { background: var(--block-wash); }
+.job[data-status="fail"] .job-mark { border-color: var(--block); background-color: var(--block); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.3 4.3 7.4 7.4m0-7.4-7.4 7.4' fill='none' stroke='%230a0718' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.job[data-status="fail"] .job-name, .job[data-status="fail"] .job-status { color: var(--block-text); }
+.job[data-status="skip"] .job-mark, .job[data-status="hand"] .job-mark { border-style: dashed; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8h7' fill='none' stroke='%23a59dca' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.job[data-status="later"] .job-mark { border-style: dotted; }
+.job[data-status="skip"] .job-name, .job[data-status="later"] .job-name, .job[data-status="hand"] .job-name { color: var(--muted); }
+.job[data-status="wait"] .job-mark { border-color: var(--line); border-top-color: var(--pass); animation: job-spin 0.7s linear infinite; }
+@keyframes job-spin { to { transform: rotate(360deg); } }
+
+.wire { justify-self: center; width: 2px; height: 1.6rem; background: var(--line); }
+.pipe[data-state="pass"] .wire-out { background: var(--pass); }
+.pipe[data-state="fail"] .wire-out { background: repeating-linear-gradient(0deg, var(--idle) 0 4px, rgb(125 114 173 / 0) 4px 9px); }
+
+.gate-node { display: grid; justify-items: center; gap: 0.15rem; padding-block: 0.25rem; text-align: center; }
+.gate-shape { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; margin: 0.85rem; border: 2.5px solid var(--idle); border-radius: 0.7rem; background: var(--night); transform: rotate(45deg); transition: background-color 0.3s, border-color 0.3s; }
+.gate-shape::after { content: ""; width: 62%; height: 62%; background: center / contain no-repeat; transform: rotate(-45deg); }
+.gate-node .job-name { grid-column: auto; font: 600 1.1rem/1.2 var(--sans); }
+.gate-node .job-status { grid-column: auto; grid-row: auto; font-size: 0.88rem; text-align: center; }
+.gate-node[data-status="pass"] .gate-shape { border-color: var(--pass); background: var(--pass); }
+.gate-node[data-status="pass"] .gate-shape::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.6 3.3 3.3L13 4.2' fill='none' stroke='%230a0718' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.gate-node[data-status="pass"] .job-status { color: var(--pass-text); }
+.gate-node[data-status="fail"] .gate-shape { border-color: var(--block); background: var(--block); }
+.gate-node[data-status="fail"] .gate-shape::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10' fill='none' stroke='%230a0718' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.gate-node[data-status="fail"] .job-status { color: var(--block-text); }
+.gate-node[data-status="wait"] .gate-shape { border-style: dashed; }
+
+/* Little room (phones): the name gets the whole width and the status sits on the line below, next to the tool. */
+@container pipe (max-width: 30rem) {
+  .pipe .job .job-name { grid-column: 2 / -1; }
+  .pipe .job .job-status { grid-row: 2; line-height: 1.3; }
+  .pipe .job .job-tool, .pipe .job .job-status { align-self: start; }
+}
+
+/* Room to draw it sideways: checks, gate, what follows. */
+@container pipe (min-width: 58rem) {
+  .pipe { grid-template-columns: minmax(0, 1.3fr) clamp(1.5rem, 5cqw, 3.5rem) auto clamp(1.5rem, 5cqw, 3.5rem) minmax(0, 1fr); align-items: center; }
+  .pipe-checks { padding: 0.6rem 0.6rem 0.6rem 0; border: 2px solid var(--line); border-left: 0; border-radius: 0 1.1rem 1.1rem 0; }
+  .pipe-after { padding: 0.6rem 0 0.6rem 0.6rem; border: 2px solid var(--line); border-right: 0; border-radius: 1.1rem 0 0 1.1rem; }
+  .pipe-checks .job { margin-inline: 0 0.4rem; }
+  .pipe-after .job { margin-inline: 0.4rem 0; }
+  .wire { justify-self: stretch; width: auto; height: 2px; }
+  .pipe[data-state="fail"] .wire-out { background: repeating-linear-gradient(90deg, var(--idle) 0 4px, rgb(125 114 173 / 0) 4px 9px); }
+  .gate-node { width: 8.5rem; }
+}
+
+.verdict { margin-top: 0.9rem; padding: 0.85rem 1.25rem; border-radius: 0.9rem; background: var(--violet-wash); color: var(--ink); font-size: 1.1rem; font-weight: 600; }
+.verdict:empty::before { content: "\00a0"; }
+.verdict[data-state="fail"] { background: var(--block-wash); color: var(--block-text); }
+.verdict[data-state="pass"] { background: var(--pass-wash); color: var(--pass-text); }
+
+/* What happened in the chosen run, and the proof. */
+.replay { margin-top: 0.9rem; }
+.replay[hidden] { display: none; }
+.replay p { max-width: 40rem; }
+.evidence { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.evidence a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35rem 0.95rem; border: 1px solid var(--line-strong); border-radius: 0.7rem; background: var(--panel); color: var(--ink); font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+.evidence a:hover { background: var(--raised); border-color: var(--violet); }
+.replay .replay-note { margin-top: 0.75rem; color: var(--muted); font-size: 0.92rem; }
+.gate-ask + .gate-choices { margin-top: 0.7rem; }

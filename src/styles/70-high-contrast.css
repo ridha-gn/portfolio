@@ -1,0 +1,6 @@
+/* Windows high contrast mode drops backgrounds and shadows, so shapes need real lines. */
+@media (forced-colors: active) {
+  .nav, .bubble, .btn, .choice, .tool, .game-card, .ticket, .hud, .game-key, .nav-menu summary, .nav-menu ul, .evidence a, .verdict, .stamp, .nav-cv, .lane span, .core { border: 1px solid; }
+  .choice[aria-pressed="true"], .game-key[aria-pressed="true"], .nav a[aria-current], .toc a[aria-current] { outline: 3px solid Highlight; outline-offset: 1px; }
+  .btn:disabled, .tool:disabled { color: GrayText; border-color: GrayText; }
+}
