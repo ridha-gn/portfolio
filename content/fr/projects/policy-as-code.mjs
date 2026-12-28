@@ -9,16 +9,17 @@ export default {
   tagline: "Une seule API qui répond « autoriser » ou « bloquer » pour le code d'infrastructure.",
   description: "Étude de cas d'un projet de fin d'études : un service FastAPI qui vérifie du Terraform, des Dockerfiles et du YAML Kubernetes selon 103 règles de sécurité et répond « autoriser » ou « bloquer », utilisé depuis un pipeline Jenkins, un tableau de bord et une extension VS Code.",
   summary: "Mon projet de fin d'études de licence à l'ISITCOM. Un service FastAPI lit du Terraform, des Dockerfiles et du YAML Kubernetes, les vérifie selon 103 règles de sécurité et répond « autoriser » ou « bloquer ». Un pipeline Jenkins, un tableau de bord web et une extension VS Code appellent tous la même API.",
-  short: "Mon projet de fin d'études de licence. Une API lit du Terraform, des Dockerfiles et du YAML Kubernetes, les compare à 103 règles de sécurité et répond « autoriser » ou « bloquer ».",
+  short: "Mon projet de fin d'études de licence. Une API lit du Terraform, des Dockerfiles et du YAML Kubernetes, les compare à 103 règles de sécurité et répond « autoriser » ou « bloquer ». Note obtenue : 18 sur 20.",
   cover: 'policy-01-dashboard-block',
   coverAlt: "Le tableau de bord du service après le scan d'un exemple Terraform : la réponse est « bloquer », avec la liste des règles enfreintes.",
   stack: 'Python, FastAPI, Jenkins, Prometheus, Grafana, Docker',
   repo,
-  extraLinks: [['Vidéo de démonstration', 'https://youtu.be/fwBqOfDcpqw']],
+  extraLinks: [['Vidéo de démonstration', 'https://youtu.be/fwBqOfDcpqw'], ['Rapport (PDF)', 'https://drive.google.com/file/d/1foDESusoE8_JonZbIaH2v2PpVMLBwajr/view']],
   facts: [
     ['Type', "Projet de fin d'études de licence, projet individuel"],
     ['Lieu', 'ISITCOM, Hammam Sousse'],
     ['Date', 'Février à juin 2026'],
+    ['Note', '18 sur 20'],
     ['Service', 'Python, FastAPI, SQLite, Docker'],
     ['Autour du service', 'Jenkins, Prometheus, Grafana, une extension VS Code'],
     ['Statut', "Démonstration locale, jamais déployée."],
@@ -26,6 +27,7 @@ export default {
   links: [
     ['Code sur GitHub', repo],
     ['Vidéo de démonstration', 'https://youtu.be/fwBqOfDcpqw'],
+    ['Rapport (PDF)', 'https://drive.google.com/file/d/1foDESusoE8_JonZbIaH2v2PpVMLBwajr/view'],
   ],
   sections: [
     {

@@ -21,7 +21,8 @@
 
 .more-title { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
 .tiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.4rem; }
-.tile { display: grid; align-content: start; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); }
+.tile { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); }
+.tile h3, .cert-list b, .streak h3 span { min-width: 0; overflow-wrap: break-word; }
 .tile-text { padding: clamp(1.3rem, 1rem + 1.4vw, 2rem); }
 .tile h4 { font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem); }
 .tile-kind { margin-top: 0.25rem; color: var(--cyan); font-size: 0.95rem; font-weight: 500; }
@@ -40,19 +41,52 @@
   .tile-wide { grid-template-rows: none; }
   .tile-wide .tile-shot { order: 0; border-bottom: 0; border-left: 1px solid var(--line); }
   .tile-wide .tile-shot img { height: 100%; object-fit: cover; object-position: 0 0; }
+  /* The second wide card is the other way round. */
+  .tile-wide + .tile-wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+  .tile-wide + .tile-wide .tile-shot { order: -1; border-right: 1px solid var(--line); border-left: 0; }
 }
+/* A drawing is always shown whole, on its own background. */
+.tile-drawing .tile-shot { display: grid; align-items: center; background: #0f0b22; }
+.tile-drawing .tile-shot img { height: auto; object-fit: contain; }
 
 /* Under the mouse a card comes a little closer, and its picture a little more. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ship, .tile, .tools div, .latest a { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s, box-shadow 0.35s; }
+  .ship, .tile, .tools div, .latest a, .streak, .cert-list a { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s, box-shadow 0.35s; }
   .tile-shot img { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .ship:hover { transform: scale(1.008); }
   .tile:hover { transform: scale(1.018); }
   .tile:hover .tile-shot img { transform: scale(1.05); }
-  .tools div:hover, .latest a:hover { transform: scale(1.035); }
+  .tools div:hover, .latest a:hover, .cert-list a:hover { transform: scale(1.035); }
+  .streak:hover { transform: scale(1.018); }
+  .xp .tile:hover { transform: scale(1.008); }
 }
 @media (hover: hover) {
-  .ship:hover, .tile:hover, .tools div:hover, .latest a:hover { border-color: #8f74ea; box-shadow: 0 1.4rem 3.2rem -1.4rem rgb(124 58 237 / 0.75), 0 0 0 1px rgb(143 116 234 / 0.35); }
+  .ship:hover, .tile:hover, .tools div:hover, .latest a:hover, .streak:hover, .cert-list a:hover { border-color: #8f74ea; box-shadow: 0 1.4rem 3.2rem -1.4rem rgb(124 58 237 / 0.75), 0 0 0 1px rgb(143 116 234 / 0.35); }
+}
+
+/* Experience and wins */
+.experience { border-top: 1px solid var(--line); background: var(--veil); }
+.xp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2.25rem; }
+.xp .tile { grid-template-rows: auto; }
+.xp-points { display: grid; gap: 0.5rem; margin-top: 1.1rem; }
+.xp-points li { position: relative; padding-left: 1.5rem; }
+.xp-points li::before { content: ""; position: absolute; top: 0.5em; left: 0.15rem; width: 0.55rem; height: 0.55rem; border: 2px solid var(--violet); transform: rotate(45deg); }
+.xp-numbers { display: flex; flex-wrap: wrap; gap: 0.4rem 1.9rem; margin-top: 1.1rem; font-size: 1.05rem; }
+.xp-numbers li { display: flex; align-items: baseline; gap: 0.45rem; }
+.xp-numbers b { color: var(--ink); font-size: clamp(2.1rem, 1.8rem + 1.2vw, 2.9rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.035em; }
+.xp-numbers + p { margin-top: 0.8rem; }
+.xp .tile-text { max-width: 48rem; }
+.xp-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 0 clamp(1.3rem, 1rem + 1.4vw, 2rem) clamp(1.3rem, 1rem + 1.4vw, 2rem); }
+.xp-photos img { width: 100%; aspect-ratio: 3 / 2; border-radius: 0.8rem; object-fit: cover; object-position: 50% 62%; }
+.xp-pair img { aspect-ratio: auto; height: auto; }
+.xp-photos figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.93rem; }
+.xp-more { display: flex; flex-wrap: wrap; gap: 0.8rem 1.25rem; margin-top: 1.25rem; }
+.xp-more li { flex: 1 1 18rem; padding: 1rem 1.4rem 1.05rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); text-shadow: none; }
+.xp-more b { margin-right: 0.35rem; color: var(--ink); }
+@media (min-width: 48rem) {
+  .xp-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A square photo and a wide one, at the same height. */
+  .xp-pair { grid-template-columns: minmax(0, 0.96fr) minmax(0, 2fr); }
 }
 
 /* Skills: the tools of the first group circle the gate, the lists say where each one was used. */
@@ -156,7 +190,39 @@
 .latest a { display: grid; gap: 0.25rem; height: 100%; padding: 1rem 1.15rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); color: var(--muted); font-size: 0.93rem; line-height: 1.4; text-decoration: none; }
 .latest b { color: var(--ink); font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
 
-/* About, education, awards, courses */
+/* Learning challenges: one square per day, like the calendar above them. The brightest one is the latest day. */
+.challenges { border-top: 1px solid var(--line); background: var(--veil); }
+.streaks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
+.streak { padding: clamp(1.3rem, 1rem + 1.4vw, 2rem); border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); text-shadow: none; }
+.streak h3 { display: flex; align-items: center; gap: 0.7rem; font-size: 1.2rem; }
+.streak h3 img { width: 2.1rem; height: 2.1rem; flex: none; }
+.streak-days { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.5rem; margin-top: 0.9rem; color: var(--ink); font-size: 1.15rem; font-weight: 500; }
+.streak-days b { font-size: clamp(2.6rem, 2.1rem + 1.9vw, 3.6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; }
+.streak-days span { color: var(--muted); }
+.days { width: 100%; height: auto; margin-block: 0.9rem 1.1rem; }
+.days rect { width: 11px; height: 11px; rx: 2.5px; fill: #251b4d; }
+.days .done { fill: #8b62f0; }
+.days .now { fill: var(--cyan); }
+.streak-foot { margin-top: 0.7rem; font-size: 0.95rem; }
+.streak-foot a { display: inline-block; padding-block: 0.2rem; font-weight: 600; }
+.streaks + .small { margin-top: 1.1rem; }
+@media (min-width: 48rem) { .streaks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Course certificates */
+.certs { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+.cert-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.4rem; }
+.cert-list a { display: grid; align-content: start; gap: 0.2rem; height: 100%; overflow: hidden; padding-bottom: 1.05rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); color: var(--muted); font-size: 0.95rem; line-height: 1.4; text-decoration: none; text-shadow: none; }
+.cert-list img { width: 100%; margin-bottom: 0.75rem; }
+.cert-list b, .cert-list a > span:not(.sr-only) { padding-inline: 1.1rem; }
+.cert-list b { color: var(--ink); font-size: 1.05rem; font-weight: 600; }
+.cert-list a:hover b { color: var(--cyan); }
+.cert-more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.2rem; margin-top: 1.4rem; }
+.cert-more .links { margin-top: 0; }
+.cert-next { margin-top: 0.5rem; }
+@media (max-width: 56rem) { .cert-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .cert-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: 0.8rem; } .cert-list b { font-size: 0.95rem; } .cert-list b, .cert-list a > span:not(.sr-only) { padding-inline: 0.8rem; } }
+
+/* About and education */
 .about { border-top: 1px solid var(--line); }
 .about-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
 .prose { display: grid; gap: 1rem; max-width: 42rem; margin-top: 1.4rem; font-size: 1.12rem; }
@@ -179,11 +245,9 @@
 .path-what { color: var(--ink); font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
 .path-where { margin-top: 0.1rem; }
 .path-note { margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.5; }
-.path-sub { display: grid; gap: 0.35rem; margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.4; }
-.path-sub a { display: inline-block; padding-block: 0.12rem; }
 @media (min-width: 60rem) {
   .about-top { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); }
-  .path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .path-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
 }
 
 /* Contact: back in front of the ring. */

@@ -8,7 +8,7 @@ function nav(ctx) {
   const { t, config } = ctx;
   const home = ctx.local('');
   const link = (id) => `<li><a href="${ctx.isHome ? '' : home}#${id}" data-nav="${id}">${e(t.nav[id])}</a></li>`;
-  const links = ['play', 'work', 'skills', 'about', 'contact'].map(link).join('');
+  const links = ['play', 'work', 'experience', 'skills', 'about', 'contact'].map(link).join('');
   const other = ctx.otherLang;
   const cv = config.cv ? a(ctx, config.cv, e(t.nav.cv), ' class="nav-cv"') : '';
   return `<header class="top">

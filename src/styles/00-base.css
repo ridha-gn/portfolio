@@ -90,6 +90,7 @@ main { overflow-x: clip; }
 .btn-quiet { border-color: var(--line-strong); background: rgb(22 16 48 / 0.72); box-shadow: none; color: var(--ink); }
 .btn-quiet:hover { background: var(--raised); border-color: var(--violet); box-shadow: none; color: var(--ink); }
 .btn-big { min-height: 3.6rem; padding: 0.8rem 2.2rem; font-size: 1.2rem; }
+.btn { max-width: 100%; }
 .btn svg { width: 1.35rem; height: 1.35rem; }
 
 /* Navigation: a floating bar. It takes no room of its own, the page starts behind it. */
@@ -116,15 +117,15 @@ main { overflow-x: clip; }
 .nav-menu[open] summary { background: var(--violet-key); color: #fff; }
 .nav-menu ul { position: absolute; top: calc(100% + 0.9rem); right: -0.5rem; width: min(17rem, 86vw); max-height: calc(100svh - 6rem); overflow-y: auto; padding: 0.5rem; border: 1px solid var(--line-strong); border-radius: 1.1rem; background: var(--panel); box-shadow: 0 1.6rem 3rem -1rem rgb(0 0 0 / 0.9); }
 .nav-menu ul a { padding: 0.8rem 1rem; font-size: 1.05rem; }
-@media (max-width: 56rem) {
+@media (max-width: 62rem) {
   .nav-links { display: none; }
   .nav-end { margin-left: auto; }
   .nav-menu { display: block; }
 }
+@media (max-width: 30rem) { .nav.has-cv .brand span { display: none; } }
 @media (max-width: 27rem) {
   .brand { font-size: 1.05rem; gap: 0.4rem; }
   .nav { padding-left: 0.8rem; gap: 0.5rem; }
-  .nav.has-cv .brand span { display: none; }
 }
 @media (max-width: 24rem) {
   .brand { font-size: 0.98rem; }

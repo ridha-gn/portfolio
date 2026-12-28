@@ -25,7 +25,7 @@ export default {
     ['Code sur GitHub', repo],
     ['API en ligne', 'https://secureship-7ttv.onrender.com/docs'],
     ['Version 1.1.0', `${repo}/releases/tag/v1.1.0`],
-    ['Vidéo de démonstration, 4 min 35 s', `${repo}/releases/download/v1.1.0/secureship-demo.mp4`],
+    ['Vidéo de démonstration, 2 min 30 s', 'https://youtu.be/JL_REOIKYbE'],
   ],
   liveNote: "L'API en ligne tourne sur une offre gratuite : elle se met en veille en cas d'inactivité. La première requête peut prendre environ une minute.",
   sections: [

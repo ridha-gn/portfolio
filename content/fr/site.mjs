@@ -16,6 +16,7 @@ export default {
     label: 'Menu principal',
     play: 'Jouer',
     work: 'Projets',
+    experience: 'Expérience',
     skills: 'Compétences',
     about: 'À propos',
     contact: 'Contact',
@@ -33,7 +34,7 @@ export default {
     picture: 'Un portrait 3D de Ridha, cheveux bruns courts et sweat noir, au travail devant un ordinateur portable, le soir.',
     poke: "Dire bonjour à l'avatar",
   },
-  // Ce que dit l'avatar. Le nombre choisit le geste : 0 salut, 1 clin d'œil, 2 oui, 3 sursaut, 4 non, 5 clin d'œil et oui.
+  // Ce que dit l'avatar. Le nombre choisit le geste : 0 salut, 1 clin d'œil, 2 oui, 3 sursaut, 4 non, 5 clin d'œil et oui.
   avatar: {
     hello: 'Bonjour ! Bougez la souris, je la suis des yeux.',
     helloTouch: 'Bonjour ! Touchez-moi.',
@@ -153,6 +154,7 @@ export default {
       ],
       limits: "Ce qu'il ne fait pas encore : le déploiement est lancé à la main, et le Terraform est un exemple qui est scanné, jamais appliqué sur AWS. C'est une démonstration, pas une plateforme d'entreprise.",
       live: 'API en ligne',
+      video: 'Vidéo de démonstration',
       liveNote: "L'API en ligne se met en veille quand personne ne l'utilise. La première réponse peut prendre une minute.",
     },
     more: 'Autres projets',
@@ -160,6 +162,42 @@ export default {
     code: 'Code sur GitHub',
     stack: 'Construit avec',
     back: 'Tous les projets',
+  },
+  experience: {
+    title: 'Expérience et prix',
+    ramsha: {
+      title: 'Contribution DevOps',
+      kind: 'Ramsha, une plateforme web et mobile. 3 mois, 2026',
+      points: ['Aide au déploiement des produits web et mobiles', 'Aide aux tâches de CI/CD', 'Coordination des tâches et des délais entre le développement et le déploiement'],
+      site: 'Site de Ramsha',
+      photos: [
+        ['ramsha-badge', "Mon badge, avec le texte « Ridha Gnounou, Cloud & DevOps, Team IT », tenu devant un bureau, avec la tortue mascotte de Ramsha et sa fusée derrière.", 'Mon badge'],
+        ['ramsha-site-fr', "La page d'accueil de Ramsha : « Ramsha, tout en un clin d'œil », avec la livraison, les restaurants, le taxi, la location de voitures et de maisons et les services à domicile.", 'La plateforme Ramsha'],
+      ],
+    },
+    lead: {
+      title: "À la tête de l'équipe, Nuit de l'Info 2026",
+      kind: 'Équipe Spiderverse, décembre 2026',
+      numbers: [['18', 'personnes'], ['6', 'projets'], ['1', 'nuit']],
+      text: "J'ai dirigé l'équipe pendant un concours national de programmation d'une nuit : construire, tester et trouver des solutions ensemble.",
+      site: 'Notre projet principal, en ligne',
+      film: "Le film de l'équipe sur LinkedIn",
+    },
+    win: {
+      title: "2e place sur 903 équipes, Nuit de l'Info 2025",
+      kind: 'Équipe HARKA_ISITCom, décembre 2025',
+      text: "J'ai dirigé l'équipe et développé notre solution pour le défi national. Nous avons aussi obtenu la 3e place sur 29 équipes au défi « Horizon Connecté ».",
+      results: 'Résultats officiels',
+      site: 'Le site que nous avons construit',
+      photos: [
+        ['nuit-2025-night', "L'équipe et ses hôtes dans un hall décoré, la nuit du concours, la plupart avec un T-shirt ou un badge de la Nuit de l'Info.", 'La nuit du concours'],
+        ['nuit-2025-team', "L'équipe en vêtements sombres sur des rochers au bord de la mer, comme une affiche de film, avec son nom en lettres arabes.", "L'affiche de notre équipe"],
+      ],
+    },
+    more: [
+      ['2e place', 'Atelier DevOps du GDG EPI Sousse'],
+      ['Prix', 'Quiz DevOps ISSIMA'],
+    ],
   },
   skills: {
     title: 'Ce que je sais faire, honnêtement',
@@ -189,10 +227,10 @@ export default {
         items: [
           ['Kubernetes', 'Déploiements, sondes, services et ingress pour mes propres petits services', 'kubernetes'],
           ['Terraform', 'Appliqué sur Azure pour un lab ; écrit et scanné dans SecureShip', 'terraform'],
-          ['Jenkins', "Pipeline de démonstration de mon projet de fin d'études", 'jenkins'],
+          ['Jenkins', "Pipelines de SecureBank, des services météo et de mon projet de fin d'études", 'jenkins'],
           ['Prometheus et Grafana', "Métriques et tableau de bord de mon projet de fin d'études", 'grafana'],
           ['Microsoft Azure', 'Un lab réseau à deux machines sur un abonnement étudiant', 'azure'],
-          ['Réseaux', 'Étudiés pendant ma formation en télécommunications ; Nmap et tshark en labs', 'network'],
+          ['Réseaux', 'Étudiés pendant ma formation en télécommunications ; Nmap, tshark et Wireshark en labs', 'network'],
         ],
       },
       {
@@ -227,6 +265,22 @@ export default {
     read: 'Compté par GitHub. Lu le {d}.',
     open: 'Ouvrir mon GitHub',
   },
+  // Les nombres de jours viennent de content/shared.mjs.
+  challenges: {
+    title: 'Apprendre, un jour après l\'autre',
+    lede: "J'étudie par longs défis, une leçon ou un lab par jour. Ce que j'apprends dans les trois premiers est publié sur LinkedIn.",
+    days: 'jours',
+    of: 'sur {n}',
+    since: 'Depuis le {d}.',
+    first: 'Lire le jour 1',
+    read: 'Jours comptés le {d}.',
+    items: {
+      devops: ['100 jours de DevOps', 'Linux, Git, Docker, Kubernetes, CI/CD, Terraform et supervision. La suite : la préparation de la CKA.'],
+      devsecops: ['100 jours de DevSecOps', "Des labs TryHackMe : la sécurité dans le pipeline, les dépendances, l'infrastructure as code. SecureBank, c'était le jour 42."],
+      ebpf: ['100 jours d\'eBPF', "D'abord Linux vu de l'intérieur : le noyau, les processus, les permissions, les fichiers et le réseau."],
+      aws: ['100 jours d\'AWS', "Le parcours d'apprentissage AWS : les bases de la plateforme, étape par étape."],
+    },
+  },
   about: {
     title: 'À propos de moi',
     paragraphs: [
@@ -235,7 +289,7 @@ export default {
     ],
     looking: "Je cherche un stage de master de 6 mois (PFE) ou un premier poste junior dans une équipe plateforme, cloud ou sécurité. J'habite en Tunisie et je suis mobile à l'international.",
   },
-  // Le terminal à côté du texte. Une entrée par ligne : [clé, valeur], une liste devient [ ... ].
+  // Le terminal à côté du texte. Une entrée par ligne : [clé, valeur], une liste devient [ ... ].
   terminal: {
     label: 'Les mêmes informations, comme dans un terminal',
     lines: [
@@ -243,7 +297,8 @@ export default {
       ['rôle', 'DevSecOps et sécurité cloud'],
       ['études', 'Master, réseaux et sécurité'],
       ['pays', 'Tunisie'],
-      ['prix', '2e place, Nuit de l\'Info 2025'],
+      ['prix', '2e sur 903 équipes, Nuit de l\'Info 2025'],
+      ['équipe', '18 personnes, Nuit de l\'Info 2026'],
       ['apprend', ['CKA', 'AWS', 'eBPF']],
       ['cherche', ['stage PFE', 'poste junior']],
       ['mobilité', true],
@@ -257,33 +312,19 @@ export default {
         { when: '2023 à 2026', what: 'Licence en télécommunications et informatique', where: 'ISITCOM, Hammam Sousse', note: "Projet de fin d'études : un [service de Policy-as-Code](/projects/policy-as-code/)." },
       ],
     },
-    awards: {
-      title: 'Distinctions',
-      items: [
-        { when: 'Décembre 2025', what: "2e place au défi national de la Nuit de l'Info", url: 'https://www.nuitdelinfo.com/archives/2025', where: 'Équipe HARKA_ISITCom, sur 903 équipes', note: 'Également 3e place au défi « Horizon Connecté », sur 29 équipes. Le lien ouvre les résultats officiels.' },
-      ],
-    },
-    courses: {
-      title: 'Formations en ligne',
-      items: [
-        { when: '2025', what: 'Six formations KodeKloud terminées', note: "Des attestations de cours, pas des certifications d'éditeurs. Chaque lien ouvre la page du cours associé au certificat.", list: [
-          ['AZ900: Microsoft Azure Fundamentals', 'https://learn.kodekloud.com/certificate/766eba73-ca64-4d5e-9a6d-fd135682f3f8'],
-          ['Kubernetes for the Absolute Beginners', 'https://learn.kodekloud.com/certificate/bcfb8391-33e8-4773-9bd2-d70d376e4940'],
-          ['Docker Training Course for the Absolute Beginner', 'https://learn.kodekloud.com/certificate/fd41c720-3e90-4ebc-95d3-a9eab59b6eab'],
-          ['Jenkins For Beginners', 'https://learn.kodekloud.com/certificate/5885e0a4-3353-40bd-b129-427a7bf8fee7'],
-          ['Learning Linux Basics Course & Labs', 'https://learn.kodekloud.com/certificate/48dfe335-1fc3-49ca-b87c-7e235c4af254'],
-          ['DevOps Pre-Requisite Course', 'https://learn.kodekloud.com/certificate/26937b31-6104-4de1-b85f-077394abd382'],
-        ] },
-        { when: 'À venir', what: 'Certified Kubernetes Administrator (CKA)', note: 'En préparation. Examen pas encore passé.' },
-      ],
-    },
+  },
+  certificates: {
+    title: 'Attestations de cours',
+    note: "Délivrées par KodeKloud. Ce sont des attestations de cours, pas des certifications d'éditeurs. Chacune ouvre la page du cours correspondant.",
+    more: 'Cours terminés aussi :',
+    next: 'Prochaine étape : Certified Kubernetes Administrator (CKA). En préparation, examen pas encore passé.',
   },
   contact: {
     title: 'Discutons',
     text: 'Vous recrutez pour un stage ou un poste junior en DevSecOps, DevOps ou sécurité cloud ? Je vous lirai avec plaisir.',
     picture: "L'avatar vous salue.",
     email: 'E-mail',
-    cv: 'Télécharger mon CV',
+    cv: 'Ouvrir mon CV',
     github: 'GitHub',
     linkedin: 'LinkedIn',
   },
