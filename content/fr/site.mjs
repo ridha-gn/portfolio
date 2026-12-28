@@ -315,7 +315,7 @@ export default {
   },
   certificates: {
     title: 'Attestations de cours',
-    note: "Délivrées par KodeKloud. Ce sont des attestations de cours, pas des certifications d'éditeurs. Chacune ouvre la page du cours correspondant.",
+    note: "Délivrées par TryHackMe et KodeKloud. Ce sont des attestations de cours et de parcours, pas des certifications d'éditeurs. Chacune ouvre la page correspondante.",
     more: 'Cours terminés aussi :',
     next: 'Prochaine étape : Certified Kubernetes Administrator (CKA). En préparation, examen pas encore passé.',
   },

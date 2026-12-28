@@ -315,7 +315,7 @@ export default {
   },
   certificates: {
     title: 'Course certificates',
-    note: 'From KodeKloud. These are course certificates, not vendor certifications. Each one opens the course page tied to it.',
+    note: 'From TryHackMe and KodeKloud. These are course and learning-path certificates, not vendor certifications. Each one opens the related page.',
     more: 'Also completed:',
     next: 'Next: Certified Kubernetes Administrator (CKA). In preparation, not taken yet.',
   },

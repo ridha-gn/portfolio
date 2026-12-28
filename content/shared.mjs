@@ -69,8 +69,10 @@ export default {
       { id: 'aws', icon: 'aws', days: 10, of: 100 },
     ],
   },
-  // KodeKloud course certificates, newest first. Names and dates as printed on each certificate.
+  // Course certificates, newest first. Names and dates as printed on each certificate.
+  // KodeKloud ones use `id` (opens the course page); others carry their own `url`.
   certificates: [
+    { name: 'DevSecOps Learning Path', img: 'certificate-devsecops-path', date: '2026-12-28', url: 'https://tryhackme.com/path/outline/devsecops' },
     { name: 'AZ900: Microsoft Azure Fundamentals', img: 'certificate-azure', date: '2025-08-28', id: '766eba73-ca64-4d5e-9a6d-fd135682f3f8' },
     { name: 'Learning Linux Basics Course & Labs', img: 'certificate-linux', date: '2025-07-22', id: '48dfe335-1fc3-49ca-b87c-7e235c4af254' },
     { name: 'Jenkins For Beginners', img: 'certificate-jenkins', date: '2025-07-16', id: '5885e0a4-3353-40bd-b129-427a7bf8fee7' },

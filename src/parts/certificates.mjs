@@ -9,7 +9,7 @@ export function certificates(ctx) {
       <h3 id="certificates-title">${e(t.title)}</h3>
       <p class="group-note">${e(t.note)}</p>
       <ul class="cert-list">
-        ${ctx.shared.certificates.map((c) => `<li>${a(ctx, page(c.id), `${img(ctx, { name: c.img, widths: [480, 828], width: 828, height: 586, alt: '', sizes: '(min-width: 60rem) 23rem, (min-width: 40rem) 45vw, 90vw' })}<b lang="en">${e(c.name)}</b><span>${e(day(ctx, c.date))}</span>`)}</li>`).join('\n        ')}
+        ${ctx.shared.certificates.map((c) => `<li>${a(ctx, c.url ?? page(c.id), `${img(ctx, { name: c.img, widths: [480, 828], width: 828, height: 586, alt: '', sizes: '(min-width: 60rem) 23rem, (min-width: 40rem) 45vw, 90vw' })}<b lang="en">${e(c.name)}</b><span>${e(day(ctx, c.date))}</span>`)}</li>`).join('\n        ')}
       </ul>
       <div class="cert-more">
         <p>${e(t.more)}</p>
