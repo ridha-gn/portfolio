@@ -7,7 +7,7 @@ export default {
     repo,
     live: 'https://secureship-7ttv.onrender.com/docs',
     release: `${repo}/releases/tag/v1.1.0`,
-    video: `${repo}/releases/download/v1.1.0/secureship-demo.mp4`,
+    video: 'https://youtu.be/JL_REOIKYbE',
     // The jobs of the pipeline, in the order they are drawn. `tool` is not translated.
     checks: [
       { id: 'tests', tool: 'Pytest, Ruff' },
@@ -52,6 +52,39 @@ export default {
       },
     },
   },
+  // Experience and wins: the links. The photos are listed with the texts, and their sizes in `images` below.
+  experience: {
+    ramsha: { site: 'https://ramsha.tn/' },
+    lead: { site: 'https://interfaces-alpha-drab.vercel.app', film: 'https://www.linkedin.com/feed/update/urn:li:activity:7542715719369764866/' },
+    win: { results: 'https://www.nuitdelinfo.com/archives/2025', site: 'https://nird-builder-qlsg4dzvh-ridhas-projects-77758623.vercel.app/' },
+  },
+  // Learning challenges. To update one, change `days` (and `read`, the day you counted).
+  // Counted on LinkedIn: the number in the title of the last post of each challenge. AWS is Ridha's own count.
+  challenges: {
+    read: '2026-12-28',
+    items: [
+      { id: 'devops', icon: 'kubernetes', days: 81, of: 100, started: '2026-04-01', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7445151185243815936/' },
+      { id: 'devsecops', icon: 'tryhackme', days: 44, of: 100, started: '2026-10-05', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7512806656670638084/' },
+      { id: 'ebpf', icon: 'ebpf', days: 6, of: 100, started: '2026-12-11', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7537242649691488256/' },
+      { id: 'aws', icon: 'aws', days: 10, of: 100 },
+    ],
+  },
+  // KodeKloud course certificates, newest first. Names and dates as printed on each certificate.
+  certificates: [
+    { name: 'AZ900: Microsoft Azure Fundamentals', img: 'certificate-azure', date: '2025-08-28', id: '766eba73-ca64-4d5e-9a6d-fd135682f3f8' },
+    { name: 'Learning Linux Basics Course & Labs', img: 'certificate-linux', date: '2025-07-22', id: '48dfe335-1fc3-49ca-b87c-7e235c4af254' },
+    { name: 'Jenkins For Beginners', img: 'certificate-jenkins', date: '2025-07-16', id: '5885e0a4-3353-40bd-b129-427a7bf8fee7' },
+    { name: 'Kubernetes for the Absolute Beginners - Hands-on Tutorial', img: 'certificate-kubernetes', date: '2025-04-18', id: 'bcfb8391-33e8-4773-9bd2-d70d376e4940' },
+    { name: 'Docker Training Course for the Absolute Beginner', img: 'certificate-docker', date: '2025-04-15', id: 'fd41c720-3e90-4ebc-95d3-a9eab59b6eab' },
+    { name: 'DevOps Pre-Requisite Course', img: 'certificate-devops', date: '2025-04-14', id: '26937b31-6104-4de1-b85f-077394abd382' },
+  ],
+  // Completed too, shown as links only.
+  moreCertificates: [
+    { name: 'Shell Scripts for Beginners', id: 'ae9f17a4-9285-407f-8977-983bdd5a0c33' },
+    { name: 'Fundamentals of DevOps', id: '55448ac7-39f3-41ed-9e9c-f586773e1ac9' },
+    { name: 'Python Basics', id: '73894fe4-2f41-4de9-920f-50dffb8355af' },
+    { name: 'GIT for Beginners', id: 'ce0786a7-8165-451d-b7ac-7ef77bca0f28' },
+  ],
   // Pixel sizes of the pictures in public/img, so pages can reserve their space.
   images: {
     'secureship-02-blocked-secret-gitleaks': [1400, 788],
@@ -67,12 +100,23 @@ export default {
     'policy-05-autofix-diff': [1200, 661],
     'nuit-museum': [1400, 788],
     'weather-diagram': [1400, 788],
+    'securebank-before-after': [1400, 788],
+    'securebank-before-after-fr': [1400, 788],
+    'cloud-lab-diagram': [1400, 788],
+    'secret-detector-app': [1400, 788],
+    'storage-scanner-app': [880, 495],
+    'fastapi-jenkins': [880, 495],
+    'nuit-2025-night': [800, 600],
+    'ramsha-badge': [864, 900],
+    'ramsha-site-en': [1400, 700],
+    'ramsha-site-fr': [1400, 700],
+    'nuit-2025-team': [810, 540],
   },
   // The logo of each tool, a file in public/img/tools. Names are written as in the `stack` line of a project.
   logos: {
     'GitHub Actions': 'githubactions', Docker: 'docker', Python: 'python', FastAPI: 'fastapi', Flask: 'flask',
     Terraform: 'terraform', Kubernetes: 'kubernetes', Jenkins: 'jenkins', Prometheus: 'prometheus', Grafana: 'grafana',
     Semgrep: 'semgrep', Gitleaks: 'gitleaks', Checkov: 'checkov', Trivy: 'trivy', Syft: 'syft', 'OWASP ZAP': 'zap', Cosign: 'cosign',
-    'Next.js': 'nextjs', TypeScript: 'typescript', Postgres: 'postgres', Vercel: 'vercel', Traefik: 'traefik', 'cert-manager': 'certmanager',
+    'Next.js': 'nextjs', TypeScript: 'typescript', Postgres: 'postgres', Vercel: 'vercel', Azure: 'azure', Linux: 'linux', Traefik: 'traefik', 'cert-manager': 'certmanager',
   },
 };

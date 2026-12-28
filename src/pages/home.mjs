@@ -3,6 +3,9 @@ import { e, a, fmt, img, icons, logo, mark } from '../html.mjs';
 import { badge } from '../parts/badge.mjs';
 import { game } from '../parts/game.mjs';
 import { activity } from '../parts/activity.mjs';
+import { experience } from '../parts/experience.mjs';
+import { challenges } from '../parts/challenges.mjs';
+import { certificates } from '../parts/certificates.mjs';
 import { terminal } from '../parts/terminal.mjs';
 
 // The ring of light behind the avatar: six arcs, one for each check of the SecureShip pipeline.
@@ -82,7 +85,7 @@ function projects(ctx) {
       ...(x.extraLinks || []).map(([label, url]) => a(ctx, url, e(label))),
     ].filter(Boolean).map((l) => `<li>${l}</li>`).join('');
     const [w, h] = x.cover ? ctx.shared.images[x.cover] : [];
-    return `<li class="tile${x.sections ? ' tile-wide' : ''}">
+    return `<li class="tile${x.sections || x.wide ? ' tile-wide' : ''}${x.wide === 'drawing' ? ' tile-drawing' : ''}">
       <div class="tile-text">
         <h4>${e(x.title)}</h4>
         <p class="tile-kind">${e(x.kind)}</p>
@@ -90,7 +93,7 @@ function projects(ctx) {
         ${chips(ctx, x.stack)}
         <ul class="links">${links}</ul>
       </div>
-      ${x.cover ? `<div class="tile-shot">${img(ctx, { name: x.cover, widths: [800, w], width: w, height: h, alt: x.coverAlt, sizes: '(min-width: 60rem) 36rem, 90vw' })}</div>` : ''}
+      ${x.cover ? `<div class="tile-shot">${img(ctx, { name: x.cover, widths: [800, w], width: w, height: h, alt: x.coverAlt, sizes: '(min-width: 60rem) 38rem, 90vw' })}</div>` : ''}
     </li>`;
   };
   return `<section class="band" id="work" aria-labelledby="work-title">
@@ -103,6 +106,7 @@ function projects(ctx) {
         <p class="actions">
           <a class="btn" href="${ctx.local(`projects/${main.slug}/`)}">${e(p.caseStudy)}</a>
           ${a(ctx, facts.repo, e(p.code), ' class="btn btn-quiet"')}
+          ${a(ctx, facts.video, e(s.video), ' class="btn btn-quiet"')}
           ${a(ctx, facts.live, e(s.live), ' class="btn btn-quiet"')}
         </p>
         <p class="small">${e(s.liveNote)}</p>
@@ -163,7 +167,6 @@ function about(ctx) {
         <p class="path-what">${x.url ? a(ctx, x.url, e(x.what)) : e(x.what)}</p>
         ${x.where ? `<p class="path-where">${e(x.where)}</p>` : ''}
         ${x.note ? `<p class="path-note">${fmt(ctx, x.note)}</p>` : ''}
-        ${x.list ? `<ul class="path-sub">${x.list.map(([label, url]) => `<li>${a(ctx, url, e(label))}</li>`).join('')}</ul>` : ''}
       </li>`;
   return `<section class="band about" id="about" aria-labelledby="about-title">
   <div class="wrap">
@@ -179,9 +182,8 @@ function about(ctx) {
     </div>
     <div class="path">
       ${list(p.education)}
-      ${list(p.awards)}
-      ${list(p.courses)}
     </div>
+    ${certificates(ctx)}
   </div>
 </section>`;
 }
@@ -225,6 +227,6 @@ export function home(ctx) {
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'ISITCOM, Hammam Sousse' },
       knowsAbout: t.meta.knowsAbout,
     },
-    body: [hero(ctx), play(ctx), projects(ctx), skills(ctx), activity(ctx), about(ctx), contact(ctx), game(ctx)].join('\n'),
+    body: [hero(ctx), play(ctx), projects(ctx), experience(ctx), skills(ctx), activity(ctx), challenges(ctx), about(ctx), contact(ctx), game(ctx)].join('\n'),
   };
 }

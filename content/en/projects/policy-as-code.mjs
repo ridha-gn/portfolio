@@ -9,16 +9,17 @@ export default {
   tagline: 'One API that answers allow or block for infrastructure code.',
   description: 'Case study of a final-year project: a FastAPI service that checks Terraform, Dockerfiles and Kubernetes YAML against 103 security rules and answers allow or block, used from a Jenkins pipeline, a dashboard and a VS Code extension.',
   summary: 'My Bachelor\'s final-year project at ISITCOM. A FastAPI service reads Terraform, Dockerfiles and Kubernetes YAML, checks them against 103 security rules and answers allow or block. A Jenkins pipeline, a web dashboard and a VS Code extension all call the same API.',
-  short: 'My Bachelor\'s final-year project. One API reads Terraform, Dockerfiles and Kubernetes YAML, checks them against 103 security rules and answers allow or block.',
+  short: 'My Bachelor\'s final-year project. One API reads Terraform, Dockerfiles and Kubernetes YAML, checks them against 103 security rules and answers allow or block. Graded 18 out of 20.',
   cover: 'policy-01-dashboard-block',
   coverAlt: 'The dashboard of the service after scanning a Terraform sample: the answer is block, with the list of broken rules.',
   stack: 'Python, FastAPI, Jenkins, Prometheus, Grafana, Docker',
   repo,
-  extraLinks: [['Demo video', 'https://youtu.be/fwBqOfDcpqw']],
+  extraLinks: [['Demo video', 'https://youtu.be/fwBqOfDcpqw'], ['Report (PDF)', 'https://drive.google.com/file/d/1foDESusoE8_JonZbIaH2v2PpVMLBwajr/view']],
   facts: [
     ['Type', 'Bachelor\'s final-year project, done alone'],
     ['Where', 'ISITCOM, Hammam Sousse'],
     ['Date', 'February to June 2026'],
+    ['Grade', '18 out of 20'],
     ['Service', 'Python, FastAPI, SQLite, Docker'],
     ['Around it', 'Jenkins, Prometheus, Grafana, a VS Code extension'],
     ['Status', 'A local demonstration. It was never deployed.'],
@@ -26,6 +27,7 @@ export default {
   links: [
     ['Code on GitHub', repo],
     ['Demo video', 'https://youtu.be/fwBqOfDcpqw'],
+    ['Report (PDF)', 'https://drive.google.com/file/d/1foDESusoE8_JonZbIaH2v2PpVMLBwajr/view'],
   ],
   sections: [
     {

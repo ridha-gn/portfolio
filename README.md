@@ -31,25 +31,31 @@ All text lives in `content/`. You never need to touch the templates to change wo
 | Commits, clues and messages of the game | `content/en/game.mjs` and `content/fr/game.mjs` |
 | A project | `content/en/projects/<name>.mjs` and the same file in `content/fr/projects/` |
 | Email, LinkedIn, GitHub, CV, site address | `site.config.mjs` |
-| Results and links of the SecureShip replay | `content/shared.mjs` |
+| Results and links of the SecureShip replay, days of the learning challenges, certificates, links of the experience section | `content/shared.mjs` |
 
 Always change the English and the French file together.
 
 Inside a text you can write `` `code` ``, `*emphasis*` and `[a link](https://example.com)`. A normal apostrophe is turned into a typographic one for you. In French, put a non-breaking space before `: ; ! ? %`.
 
-### Add your CV
+### Change your CV
+
+The CV button opens the address in `cv` in `site.config.mjs`. To serve the file from this site instead:
 
 1. Copy the PDF to `public/`, for example `public/ridha-gnounou-cv.pdf`.
 2. In `site.config.mjs`, set `cv: 'ridha-gnounou-cv.pdf'`.
 
-The download buttons appear by themselves. The file will be public, so check that it holds no phone number or address you want to keep private.
+The buttons follow by themselves, and an empty `cv` hides them. The file will be public, so check that it holds no phone number or address you want to keep private.
+
+### Update a learning challenge
+
+In `content/shared.mjs`, under `challenges`, change `days` and put today's date in `read`.
 
 ### Add a project
 
 1. Copy `content/en/projects/weather.mjs`, give it a new name, a new `slug` and an `order` (the position in the list).
 2. Do the same in `content/fr/projects/`, with the same `slug` and `order`.
 
-A project with a `sections` list also gets its own case-study page. `policy-as-code.mjs` is a good example to copy.
+`wide: 'drawing'` makes a tile as wide as the page and shows its picture whole. A project with a `sections` list also gets its own case-study page. `policy-as-code.mjs` is a good example to copy.
 
 To show a picture on the card, set `cover: '<name>'` and `coverAlt: 'What the picture shows'` in both files, and add the picture as below.
 

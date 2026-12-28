@@ -25,7 +25,7 @@ export default {
     ['Code on GitHub', repo],
     ['Live API', 'https://secureship-7ttv.onrender.com/docs'],
     ['Release 1.1.0', `${repo}/releases/tag/v1.1.0`],
-    ['Demo video, 4 min 35 s', `${repo}/releases/download/v1.1.0/secureship-demo.mp4`],
+    ['Demo video, 2 min 30 s', 'https://youtu.be/JL_REOIKYbE'],
   ],
   liveNote: 'The live API runs on a free plan that sleeps when idle. The first request can take about a minute.',
   sections: [

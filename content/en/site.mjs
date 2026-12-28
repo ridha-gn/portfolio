@@ -16,6 +16,7 @@ export default {
     label: 'Main',
     play: 'Play',
     work: 'Projects',
+    experience: 'Experience',
     skills: 'Skills',
     about: 'About',
     contact: 'Contact',
@@ -153,6 +154,7 @@ export default {
       ],
       limits: 'What it does not do yet: deployment is started by hand, and the Terraform is an example that is scanned, never applied to AWS. It is a demonstration, not an enterprise platform.',
       live: 'Live API',
+      video: 'Demo video',
       liveNote: 'The live API sleeps when nobody uses it. The first answer can take a minute.',
     },
     more: 'More projects',
@@ -160,6 +162,42 @@ export default {
     code: 'Code on GitHub',
     stack: 'Built with',
     back: 'All projects',
+  },
+  experience: {
+    title: 'Experience and wins',
+    ramsha: {
+      title: 'DevOps contributor',
+      kind: 'Ramsha, a web and mobile platform. 3 months, 2026',
+      points: ['Supported the deployment of the web and mobile products', 'Helped with CI/CD tasks', 'Coordinated tasks and delivery dates between development and deployment'],
+      site: 'Ramsha website',
+      photos: [
+        ['ramsha-badge', 'My badge, with the text “Ridha Gnounou, Cloud & DevOps, Team IT”, held in front of a desk with the Ramsha turtle mascot and its rocket behind it.', 'My badge'],
+        ['ramsha-site-en', 'The home page of Ramsha: “Ramsha, everything in the blink of an eye”, with delivery, restaurants, taxi, car rental, house rental and home services.', 'The Ramsha platform'],
+      ],
+    },
+    lead: {
+      title: 'Team lead, Nuit de l\'Info 2026',
+      kind: 'Team Spiderverse, December 2026',
+      numbers: [['18', 'people'], ['6', 'projects'], ['1', 'night']],
+      text: 'I led the team through a national overnight coding contest: a night of building, testing and figuring things out together.',
+      site: 'Our main project, online',
+      film: 'The team film on LinkedIn',
+    },
+    win: {
+      title: '2nd place out of 903 teams, Nuit de l\'Info 2025',
+      kind: 'Team HARKA_ISITCom, December 2025',
+      text: 'I led the team and developed our solution for the national challenge. We also took 3rd place out of 29 teams in the “Horizon Connecté” challenge.',
+      results: 'Official results',
+      site: 'The site we built',
+      photos: [
+        ['nuit-2025-night', 'The team and its hosts in a decorated hall on the night of the contest, most of them with a Nuit de l\'Info T-shirt or badge.', 'The night of the contest'],
+        ['nuit-2025-team', 'The team in dark clothes on the rocks by the sea, like a film poster, with the team name in Arabic letters.', 'Our team poster'],
+      ],
+    },
+    more: [
+      ['2nd place', 'GDG EPI Sousse DevOps workshop'],
+      ['Award', 'ISSIMA DevOps quiz game'],
+    ],
   },
   skills: {
     title: 'What I can do, honestly',
@@ -189,10 +227,10 @@ export default {
         items: [
           ['Kubernetes', 'Deployments, probes, services and ingress for my own small services', 'kubernetes'],
           ['Terraform', 'Applied on Azure for a lab; written and scanned in SecureShip', 'terraform'],
-          ['Jenkins', 'Demo pipeline of my final-year project', 'jenkins'],
+          ['Jenkins', 'Pipelines of SecureBank, the weather services and my final-year project', 'jenkins'],
           ['Prometheus and Grafana', 'Metrics and a dashboard for my final-year project', 'grafana'],
           ['Microsoft Azure', 'A two-machine network lab on a student subscription', 'azure'],
-          ['Networking', 'From my telecommunications degree; Nmap and tshark in labs', 'network'],
+          ['Networking', 'From my telecommunications degree; Nmap, tshark and Wireshark in labs', 'network'],
         ],
       },
       {
@@ -227,6 +265,22 @@ export default {
     read: 'Counted by GitHub. Read on {d}.',
     open: 'Open my GitHub',
   },
+  // The day counts come from content/shared.mjs.
+  challenges: {
+    title: 'Learning, one day at a time',
+    lede: 'I study in long challenges, one lesson or lab a day. What I learn in the first three goes on LinkedIn.',
+    days: 'days',
+    of: 'out of {n}',
+    since: 'Since {d}.',
+    first: 'Read day 1',
+    read: 'Days counted on {d}.',
+    items: {
+      devops: ['100 days of DevOps', 'Linux, Git, Docker, Kubernetes, CI/CD, Terraform and monitoring. It now continues with the CKA.'],
+      devsecops: ['100 days of DevSecOps', 'TryHackMe labs: security in the pipeline, dependencies, infrastructure as code. SecureBank was day 42.'],
+      ebpf: ['100 days of eBPF', 'Linux from the inside first: the kernel, processes, permissions, files and the network.'],
+      aws: ['100 days of AWS', 'The AWS learning path: the basics of the platform, step by step.'],
+    },
+  },
   about: {
     title: 'About me',
     paragraphs: [
@@ -243,7 +297,8 @@ export default {
       ['role', 'DevSecOps and cloud security'],
       ['studies', 'Master\'s, networks and security'],
       ['based_in', 'Tunisia'],
-      ['award', '2nd place, Nuit de l\'Info 2025'],
+      ['award', '2nd of 903 teams, Nuit de l\'Info 2025'],
+      ['led', '18 people, Nuit de l\'Info 2026'],
       ['learning', ['CKA', 'AWS', 'eBPF']],
       ['open_to', ['internship', 'junior role']],
       ['ready_to_move', true],
@@ -257,33 +312,19 @@ export default {
         { when: '2023 to 2026', what: 'Bachelor\'s degree (Licence) in Telecommunications and Computer Science', where: 'ISITCOM, Hammam Sousse', note: 'Final-year project: a [Policy-as-Code service](/projects/policy-as-code/).' },
       ],
     },
-    awards: {
-      title: 'Awards',
-      items: [
-        { when: 'December 2025', what: '2nd place in the national challenge of Nuit de l\'Info', url: 'https://www.nuitdelinfo.com/archives/2025', where: 'Team HARKA_ISITCom, out of 903 teams', note: 'Also 3rd place in the “Horizon Connecté” challenge, out of 29 teams. The link opens the official results.' },
-      ],
-    },
-    courses: {
-      title: 'Online courses',
-      items: [
-        { when: '2025', what: 'Six KodeKloud courses completed', note: 'Course certificates, not vendor certifications. Each link opens the course page tied to the certificate.', list: [
-          ['AZ900: Microsoft Azure Fundamentals', 'https://learn.kodekloud.com/certificate/766eba73-ca64-4d5e-9a6d-fd135682f3f8'],
-          ['Kubernetes for the Absolute Beginners', 'https://learn.kodekloud.com/certificate/bcfb8391-33e8-4773-9bd2-d70d376e4940'],
-          ['Docker Training Course for the Absolute Beginner', 'https://learn.kodekloud.com/certificate/fd41c720-3e90-4ebc-95d3-a9eab59b6eab'],
-          ['Jenkins For Beginners', 'https://learn.kodekloud.com/certificate/5885e0a4-3353-40bd-b129-427a7bf8fee7'],
-          ['Learning Linux Basics Course & Labs', 'https://learn.kodekloud.com/certificate/48dfe335-1fc3-49ca-b87c-7e235c4af254'],
-          ['DevOps Pre-Requisite Course', 'https://learn.kodekloud.com/certificate/26937b31-6104-4de1-b85f-077394abd382'],
-        ] },
-        { when: 'Next', what: 'Certified Kubernetes Administrator (CKA)', note: 'In preparation. Not taken yet.' },
-      ],
-    },
+  },
+  certificates: {
+    title: 'Course certificates',
+    note: 'From KodeKloud. These are course certificates, not vendor certifications. Each one opens the course page tied to it.',
+    more: 'Also completed:',
+    next: 'Next: Certified Kubernetes Administrator (CKA). In preparation, not taken yet.',
   },
   contact: {
     title: 'Let\'s talk',
     text: 'Hiring for an internship or a junior DevSecOps, DevOps or cloud security role? I would be glad to hear from you.',
     picture: 'The avatar waves hello.',
     email: 'Email',
-    cv: 'Download my CV',
+    cv: 'Open my CV',
     github: 'GitHub',
     linkedin: 'LinkedIn',
   },

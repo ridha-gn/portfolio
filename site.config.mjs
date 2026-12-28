@@ -12,8 +12,8 @@ export default {
   githubUser: 'ridha-gn',
   linkedin: 'https://www.linkedin.com/in/ridha-gn/',
   email: 'ridhagnounou.rg@gmail.com',
-  // The CV is a PDF in public/. Replace the file to update it; set to '' to hide every CV button.
-  cv: '',
+  // The CV: a link, or a PDF in public/ ('cv.pdf'). Set to '' to hide every CV button.
+  cv: 'https://drive.google.com/file/d/1RUzE--sxG-Z9KuFA-A3_rT73etyK9ZYK/view?usp=sharing',
   // Source code of this website (shown in the footer). Leave '' until the repository is public.
   source: 'https://github.com/ridha-gn/portfolio',
 };
